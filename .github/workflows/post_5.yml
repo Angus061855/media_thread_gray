@@ -3,7 +3,7 @@ name: Auto Post _5 (段落直接發)
 on:
   workflow_dispatch:
   schedule:
-    - cron: '0 5 * * *'
+    - cron: '25 12 * * *'
 
 jobs:
   post:
