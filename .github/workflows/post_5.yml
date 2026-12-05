@@ -7,8 +7,6 @@ on:
         description: Cloudflare scheduled UTC time
         required: false
         type: string
-  schedule:
-    - cron: '25 12 * * *'
 
 jobs:
   post:

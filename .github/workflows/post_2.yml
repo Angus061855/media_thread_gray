@@ -6,8 +6,6 @@ on:
         description: Cloudflare scheduled UTC time
         required: false
         type: string
-  schedule:
-    - cron: '40 10 * * *'
 jobs:
   post:
     runs-on: ubuntu-latest
