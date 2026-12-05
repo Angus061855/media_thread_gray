@@ -48,14 +48,7 @@ EXAMPLE_POST = """
 因為她上班我才有錢賺，她想走是她的權利。
 """
 
-def send_telegram(message):
-    token = os.environ["TELEGRAM_TOKEN"]
-    chat_id = os.environ["TELEGRAM_CHAT_ID"]
-    requests.post(
-        f"https://api.telegram.org/bot{token}/sendMessage",
-        data={"chat_id": chat_id, "text": message},
-        timeout=30
-    )
+from telegram_notify import send_telegram
 
 def get_pending_topics():
     url = f"https://api.notion.com/v1/databases/{NOTION_DATABASE_ID}/query"

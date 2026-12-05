@@ -46,14 +46,7 @@ EXAMPLE_POST = """
 該是你的就會是你的，強求沒有用。
 """
 
-def send_telegram(message):
-    token = os.environ["TELEGRAM_TOKEN"]
-    chat_id = os.environ["TELEGRAM_CHAT_ID"]
-    requests.post(
-        f"https://api.telegram.org/bot{token}/sendMessage",
-        data={"chat_id": chat_id, "text": message},
-        timeout=30
-    )
+from telegram_notify import send_telegram
 
 def get_pending_topics():
     url = f"https://api.notion.com/v1/databases/{NOTION_DATABASE_ID}/query"
