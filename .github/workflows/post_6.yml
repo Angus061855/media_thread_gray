@@ -2,6 +2,11 @@ name: Auto Post _6 (段落直接發)
 
 on:
   workflow_dispatch:
+    inputs:
+      scheduled_time:
+        description: Cloudflare scheduled UTC time
+        required: false
+        type: string
   schedule:
     - cron: '0 13 * * *'
 
@@ -35,4 +40,4 @@ jobs:
           NOTION_DATABASE_ID_6: ${{ secrets.NOTION_DATABASE_ID_6 }}
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python post_6.py
+        run: python scheduled_post.py post_6.py

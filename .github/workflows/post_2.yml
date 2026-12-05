@@ -1,6 +1,11 @@
 name: Auto Post _2 (反差型)
 on:
   workflow_dispatch:
+    inputs:
+      scheduled_time:
+        description: Cloudflare scheduled UTC time
+        required: false
+        type: string
   schedule:
     - cron: '40 10 * * *'
 jobs:
@@ -30,4 +35,4 @@ jobs:
         run: |
           pip uninstall google-generativeai -y || true
           pip install google-genai requests
-          python post_2.py
+          python scheduled_post.py post_2.py
